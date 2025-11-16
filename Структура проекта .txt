@@ -1,0 +1,22 @@
+flutter_ps_ocr_tts/
+│
+├─ android/
+├─ ios/
+├─ assets/
+│   ├─ images/
+│   │    └─ bunny_ears.png
+│   └─ icons/
+│        └─ settings.png
+├─ lib/
+│   ├─ main.dart
+│   ├─ screens/
+│   │    ├─ splash_screen.dart
+│   │    └─ home_screen.dart
+│   ├─ services/
+│   │    ├─ ocr_service.dart
+│   │    ├─ translate_service.dart
+│   │    └─ tts_service.dart
+│   └─ utils/
+│        └─ media_projection.dart
+├─ pubspec.yaml
+└─ README.md

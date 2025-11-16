@@ -1,0 +1,31 @@
+import 'dart:typed_data';
+import 'package:flutter/material.dart';
+
+class MediaProjectionUtil {
+  static Future<bool> requestPermission(BuildContext context) async {
+    return await showDialog(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: Text('Разрешение на захват экрана'),
+        content: Text('Приложению нужен доступ к экрану для перевода текста.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text('Отмена')),
+          TextButton(onPressed: () => Navigator.pop(context, true), child: Text('Разрешить')),
+        ],
+      ),
+    ) ?? false;
+  }
+
+  static Future<_CapturedImage?> captureImage() async {
+    // Заглушка для MediaProjection / Capture Card
+    return _CapturedImage(bytes: Uint8List(1), size: Size(1080, 1920), bytesPerRow: 1080*4);
+  }
+}
+
+class _CapturedImage {
+  final Uint8List bytes;
+  final Size size;
+  final int bytesPerRow;
+
+  _CapturedImage({required this.bytes, required this.size, required this.bytesPerRow});
+}
